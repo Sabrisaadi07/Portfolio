@@ -134,9 +134,14 @@ header{gap:16px} .header-tools{display:flex;align-items:center;gap:12px}
     const gate = document.getElementById("language-gate");
     if (gate) gate.style.display = "none";
   }
-  document.querySelectorAll("[data-choice]").forEach(button => {
-    button.addEventListener("click", () => setLanguage(button.dataset.choice));
-  });
+  // Use delegated click handling so both the language gate and header controls work.
+  window.setPortfolioLanguage = setLanguage;
+  document.addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-choice]");
+    if (!button) return;
+    event.preventDefault();
+    setLanguage(button.dataset.choice);
+  }, true);
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
