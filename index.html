@@ -85,6 +85,7 @@ header{gap:16px} .header-tools{display:flex;align-items:center;gap:12px}
    translate("fr");
  }
  function attach(){
+   const year=document.getElementById("year"); if(year)year.textContent=new Date().getFullYear();
    document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.choice)));
    const toggle=document.querySelector("#language-toggle");
    if(toggle)toggle.addEventListener("click",()=>setLanguage(toggle.textContent==="FR"?"fr":"en"));
