@@ -35,61 +35,105 @@ header{gap:16px} .header-tools{display:flex;align-items:center;gap:12px}
 </div><p class="contact-note">Based in Tunisia · Available for professional enquiries and design collaborations.</p></section>
 </main><footer><span>© <span id="year"></span> Sabri Saadi · Graphic Designer</span><span><a href="https://github.com/Sabrisaadi07/Portfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></footer></div><script>
 (function(){
- const translations = {
- "PROFILE":"PROFIL","DASHBOARD":"APERÇU","PORTFOLIO":"PORTFOLIO","EXPERIENCE":"EXPÉRIENCE","CONTACT":"CONTACT",
- "Graphic Designer · Tunisia":"Designer graphique · Tunisie",
- "Design with":"Le design avec","purpose.":"du sens.",
- "I’m Sabri Saadi, a creative and detail-oriented graphic designer focused on visual communication. I bring ideas to life through advertising, print production and commercial design, combining a strong eye for composition with practical production experience.":"Je suis Sabri Saadi, designer graphique créatif et minutieux, spécialisé dans la communication visuelle. Je donne vie aux idées à travers la publicité, l’impression et le design commercial, en alliant sens de la composition et expérience pratique de production.",
- "Explore my work":"Découvrir mes réalisations","Sabri Saadi · Graphic design studio":"Sabri Saadi · Studio de design graphique",
- "01 / PROFILE":"01 / PROFIL","About me":"À propos","Creative thinking.":"Créativité.","Production know-how.":"Maîtrise de la production.","Based in Tunisia":"Basé en Tunisie",
- "Creative and detail-oriented Graphic Designer with a passion for visual communication and design. Experienced in producing visual materials for advertising, print production, commercial environments and brand communication.":"Designer graphique créatif et rigoureux, passionné par la communication visuelle et le design. Expérience dans la création de supports publicitaires, l’impression, les environnements commerciaux et la communication de marque.",
- "My background combines creative thinking with practical production knowledge, careful attention to detail and an understanding of commercial design requirements. I have worked with a communications agency, print shops and visual communication companies, and currently work at ArchiPrint.":"Mon parcours associe créativité, connaissance pratique de la production, souci du détail et compréhension des exigences commerciales. J’ai travaillé dans une agence de communication, des imprimeries et des entreprises de communication visuelle. Je travaille actuellement chez ArchiPrint.",
- "Alongside my design career, I founded and manage the “Music Lyrics” Facebook page, focused on music video editing.":"En parallèle de mon activité de designer, j’ai créé et je gère la page Facebook « Music Lyrics », consacrée au montage de vidéos musicales.",
- "02 / AT A GLANCE":"02 / EN BREF","Creative dashboard":"Aperçu créatif","Graphic design roles":"Postes en design graphique","Education programmes":"Formations","Languages":"Langues","Core design tools":"Outils principaux",
- "Career snapshot":"Parcours professionnel","Current position":"Poste actuel","Graphic Designer · ArchiPrint":"Designer graphique · ArchiPrint","Professional field":"Domaine professionnel","Graphic design & visual communication":"Design graphique et communication visuelle","Creative side project":"Projet créatif personnel","Founder · Music Lyrics":"Fondateur · Music Lyrics","Location":"Localisation","Creative toolkit":"Outils créatifs","Photo editing":"Retouche photo","Prepress":"Prépresse","Print production":"Production imprimée","Visual communication":"Communication visuelle","Commercial design":"Design commercial",
- "03 / SELECTED WORK":"03 / SÉLECTION DE PROJETS","Explore the complete portfolio":"Découvrir le portfolio complet","Open the updated 73-page portfolio PDF in Google Drive to view project examples, layouts and design applications.":"Consultez le portfolio PDF actualisé de 73 pages sur Google Drive pour découvrir des projets, des mises en page et des applications graphiques.","View portfolio ↗":"Voir le portfolio ↗",
- "04 / BACKGROUND":"04 / PARCOURS","Experience & education":"Expérience et formation","Professional experience":"Expérience professionnelle","Graphic Designer · Visuel Communication":"Designer graphique · Visuel Communication","February 2024 – August 2025 · Printing company":"Février 2024 – Août 2025 · Imprimerie","Graphic Designer · Laser Print":"Designer graphique · Laser Print","July 2023 – November 2023":"Juillet 2023 – Novembre 2023","Graphic Designer · Express Print Plus":"Designer graphique · Express Print Plus","April 2023 – June 2023":"Avril 2023 – Juin 2023","Graphic Designer · DDP Communications Agency":"Designer graphique · Agence de communication DDP","May 2022 – February 2023":"Mai 2022 – Février 2023","Founder & Owner · “Music Lyrics” Facebook page":"Fondateur et propriétaire · Page Facebook « Music Lyrics »","June 2020 – Present · 271k followers, as stated in supplied profile":"Juin 2020 – Aujourd’hui · 271 000 abonnés, selon le profil fourni","Education":"Formation","Prepress Technician":"Technicien en prépresse","Ariana Graphic Art Sector Center · 2021–2023":"Centre sectoriel des arts graphiques d’Ariana · 2021–2023","Management Assistant":"Assistant de gestion","Callidus Training Academy · 2019–2020":"Callidus Training Academy · 2019–2020","Skills & strengths":"Compétences et qualités","Time management":"Gestion du temps","Organisation":"Organisation","Attention to detail":"Sens du détail",
- "Arabic · English · French":"Arabe · Anglais · Français","05 / CONTACT":"05 / CONTACT","Let’s create something meaningful.":"Créons quelque chose qui a du sens.","Email":"E-mail","Send a project or business enquiry ↗":"Envoyer une demande professionnelle ↗","Phone":"Téléphone","Call Sabri directly ↗":"Appeler Sabri ↗","Message Sabri":"Envoyer un message à Sabri","Start a WhatsApp conversation ↗":"Démarrer une conversation WhatsApp ↗","Based in Tunisia · Available for professional enquiries and design collaborations.":"Basé en Tunisie · Disponible pour les demandes professionnelles et les collaborations en design.",
- "Graphic Designer":"Designer graphique","Graphic design studio":"Studio de design graphique","Sabri Saadi, graphic designer":"Sabri Saadi, designer graphique","Sabri Saadi in his graphic design studio":"Sabri Saadi dans son studio de design graphique","Open the updated 73-page portfolio PDF in Google Drive to view project examples, layouts and design applications.":"Consultez le portfolio PDF actualisé de 73 pages sur Google Drive pour découvrir des projets, des mises en page et des applications graphiques."
- };
- const englishTitle=document.title;
- let current="en";
- function translate(lang){
-   current=lang;
-   document.documentElement.lang=lang;
-   document.title=lang==="fr"?"Sabri Saadi | Designer graphique":englishTitle;
-   document.querySelector('meta[name="description"]').content=lang==="fr"?"Sabri Saadi — Designer graphique. Découvrez son profil professionnel, son expérience et une sélection de ses réalisations.":"Sabri Saadi — Graphic Designer. Explore his professional profile, experience and selected graphic design portfolio.";
-   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-   let node;
-   while(node=walker.nextNode()){
-     const original=node.nodeValue;
-     const trimmed=original.trim();
-     if(lang==="fr" && translations[trimmed]) node.nodeValue=original.replace(trimmed,translations[trimmed]);
-     else if(lang==="en"){
-       // Restore the page by reloading its original source.
-     }
-   }
-   document.querySelectorAll("nav a").forEach((a,i)=>{a.textContent=(lang==="fr"?["PROFIL","APERÇU","PORTFOLIO","EXPÉRIENCE","CONTACT"]:["PROFILE","DASHBOARD","PORTFOLIO","EXPERIENCE","CONTACT"])[i]});
-   document.querySelector("#language-toggle").textContent=lang==="fr"?"EN":"FR";
-   document.querySelector("#language-toggle").setAttribute("aria-label",lang==="fr"?"Passer en anglais":"Switch to French");
-   document.querySelector("#language-gate").style.display="none";
-   document.querySelector("#language-title").textContent=lang==="fr"?"Choisissez votre langue":"Choose your language";
-   document.querySelector("#language-gate .language-box p").textContent=lang==="fr"?"Sélectionnez une langue pour découvrir le portfolio professionnel de Sabri.":"Select a language to explore Sabri’s professional portfolio.";
-   document.querySelector("#language-gate .eyebrow").textContent=lang==="fr"?"BIENVENUE":"WELCOME";
-   document.querySelectorAll("#language-gate [data-choice]").forEach(b=>b.textContent=b.dataset.choice==="fr"?"Français":"English");
- }
- // Keep an untouched English snapshot so switching back is exact.
- const originalHTML=document.body.innerHTML;
- function setLanguage(lang){
-   if(lang==="en"){document.body.innerHTML=originalHTML;attach();document.documentElement.lang="en";document.title=englishTitle;document.querySelector("#language-gate").style.display="none";document.querySelector("#language-toggle").textContent="FR";return;}
-   translate("fr");
- }
- function attach(){
-   const year=document.getElementById("year"); if(year)year.textContent=new Date().getFullYear();
-   document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.choice)));
-   const toggle=document.querySelector("#language-toggle");
-   if(toggle)toggle.addEventListener("click",()=>setLanguage(toggle.textContent==="FR"?"fr":"en"));
- }
- attach();
+  const translations = {
+    "WELCOME / BIENVENUE":"BIENVENUE",
+    "Choose your language":"Choisissez votre langue",
+    "Select a language to explore Sabri’s professional portfolio.":"Sélectionnez une langue pour découvrir le portfolio professionnel de Sabri.",
+    "English":"Anglais",
+    "ENGLISH":"ANGLAIS",
+    "LANGUAGE / LANGUE":"LANGUE",
+    "PROFILE":"PROFIL","DASHBOARD":"APERÇU","PORTFOLIO":"PORTFOLIO","EXPERIENCE":"EXPÉRIENCE","CONTACT":"CONTACT",
+    "Graphic Designer · Tunisia":"Designer graphique · Tunisie",
+    "Design with":"Le design avec","purpose.":"du sens.",
+    "I’m Sabri Saadi, a creative and detail-oriented graphic designer focused on visual communication. I bring ideas to life through advertising, print production and commercial design, combining a strong eye for composition with practical production experience.":"Je suis Sabri Saadi, designer graphique créatif et minutieux, spécialisé dans la communication visuelle. Je donne vie aux idées à travers la publicité, l’impression et le design commercial, en alliant sens de la composition et expérience pratique de production.",
+    "Explore my work":"Découvrir mes réalisations",
+    "Sabri Saadi · Graphic design studio":"Sabri Saadi · Studio de design graphique",
+    "01 / PROFILE":"01 / PROFIL","About me":"À propos de moi",
+    "Creative thinking.":"Créativité.","Production know-how.":"Maîtrise de la production.",
+    "Based in Tunisia":"Basé en Tunisie",
+    "Creative and detail-oriented Graphic Designer with a passion for visual communication and design. Experienced in producing visual materials for advertising, print production, commercial environments and brand communication.":"Designer graphique créatif et rigoureux, passionné par la communication visuelle et le design. Expérience dans la création de supports publicitaires, l’impression, les environnements commerciaux et la communication de marque.",
+    "My background combines creative thinking with practical production knowledge, careful attention to detail and an understanding of commercial design requirements. I have worked with a communications agency, print shops and visual communication companies, and currently work at ArchiPrint.":"Mon parcours associe créativité, connaissance pratique de la production, souci du détail et compréhension des exigences commerciales. J’ai travaillé dans une agence de communication, des imprimeries et des entreprises de communication visuelle. Je travaille actuellement chez ArchiPrint.",
+    "Alongside my design career, I founded and manage the “Music Lyrics” Facebook page, focused on music video editing.":"En parallèle de mon activité de designer, j’ai créé et je gère la page Facebook « Music Lyrics », consacrée au montage de vidéos musicales.",
+    "02 / AT A GLANCE":"02 / EN BREF","Creative dashboard":"Aperçu créatif",
+    "Graphic design roles":"Postes en design graphique","Education programmes":"Formations","Languages":"Langues","Core design tools":"Outils principaux",
+    "Career snapshot":"Parcours professionnel","Current position":"Poste actuel",
+    "Graphic Designer · ArchiPrint":"Designer graphique · ArchiPrint",
+    "Professional field":"Domaine professionnel","Graphic design & visual communication":"Design graphique et communication visuelle",
+    "Creative side project":"Projet créatif personnel","Founder · Music Lyrics":"Fondateur · Music Lyrics",
+    "Location":"Localisation","Creative toolkit":"Outils créatifs","Photo editing":"Retouche photo",
+    "Prepress":"Prépresse","Print production":"Production imprimée","Visual communication":"Communication visuelle","Commercial design":"Design commercial",
+    "03 / SELECTED WORK":"03 / SÉLECTION DE PROJETS","Explore the complete portfolio":"Découvrir le portfolio complet",
+    "Open the updated 73-page portfolio PDF in Google Drive to view project examples, layouts and design applications.":"Consultez le portfolio PDF actualisé de 73 pages sur Google Drive pour découvrir des projets, des mises en page et des applications graphiques.",
+    "View portfolio ↗":"Voir le portfolio ↗",
+    "04 / BACKGROUND":"04 / PARCOURS","Experience & education":"Expérience et formation","Professional experience":"Expérience professionnelle",
+    "Graphic Designer · Visuel Communication":"Designer graphique · Visuel Communication",
+    "February 2024 – August 2025 · Printing company":"Février 2024 – Août 2025 · Imprimerie",
+    "Graphic Designer · Laser Print":"Designer graphique · Laser Print","July 2023 – November 2023":"Juillet 2023 – Novembre 2023",
+    "Graphic Designer · Express Print Plus":"Designer graphique · Express Print Plus","April 2023 – June 2023":"Avril 2023 – Juin 2023",
+    "Graphic Designer · DDP Communications Agency":"Designer graphique · Agence de communication DDP","May 2022 – February 2023":"Mai 2022 – Février 2023",
+    "Founder & Owner · “Music Lyrics” Facebook page":"Fondateur et propriétaire · Page Facebook « Music Lyrics »",
+    "June 2020 – Present · 271k followers, as stated in supplied profile":"Juin 2020 – Aujourd’hui · 271 000 abonnés, selon le profil fourni",
+    "Education":"Formation","Prepress Technician":"Technicien en prépresse",
+    "Ariana Graphic Art Sector Center · 2021–2023":"Centre sectoriel des arts graphiques d’Ariana · 2021–2023",
+    "Management Assistant":"Assistant de gestion","Callidus Training Academy · 2019–2020":"Callidus Training Academy · 2019–2020",
+    "Skills & strengths":"Compétences et qualités","Time management":"Gestion du temps","Organisation":"Organisation","Attention to detail":"Sens du détail",
+    "Arabic · English · French":"Arabe · Anglais · Français",
+    "05 / CONTACT":"05 / CONTACT","Let’s create something meaningful.":"Créons quelque chose qui a du sens.",
+    "Email":"E-mail","Send a project or business enquiry ↗":"Envoyer une demande professionnelle ↗",
+    "Phone":"Téléphone","Call Sabri directly ↗":"Appeler Sabri directement ↗",
+    "Message Sabri":"Envoyer un message à Sabri","Start a WhatsApp conversation ↗":"Démarrer une conversation WhatsApp ↗",
+    "Based in Tunisia · Available for professional enquiries and design collaborations.":"Basé en Tunisie · Disponible pour les demandes professionnelles et les collaborations en design.",
+    "Graphic Designer":"Designer graphique","Graphic design studio":"Studio de design graphique",
+    "Sabri Saadi, graphic designer":"Sabri Saadi, designer graphique",
+    "Sabri Saadi in his graphic design studio":"Sabri Saadi dans son studio de design graphique",
+    "GitHub ↗":"GitHub ↗"
+  };
+  const originalText = new Map();
+  const originalAttributes = new Map();
+  const originalTitle = document.title;
+  const originalMeta = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE"].includes(node.parentElement.tagName)) {
+      originalText.set(node, node.nodeValue);
+    }
+  }
+  document.querySelectorAll("[alt],[aria-label],[title]").forEach(el => {
+    ["alt","aria-label","title"].forEach(attr => {
+      if (el.hasAttribute(attr)) originalAttributes.set(el, {...(originalAttributes.get(el)||{}), [attr]:el.getAttribute(attr)});
+    });
+  });
+  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(el => originalMeta.set(el,el.getAttribute("content")));
+  function setLanguage(lang) {
+    const french = lang === "fr";
+    document.documentElement.lang = lang;
+    document.title = french ? "Sabri Saadi | Designer graphique" : originalTitle;
+    originalText.forEach((value, textNode) => {
+      const trimmed = value.trim();
+      const translated = french ? translations[trimmed] : value;
+      if (translated !== undefined) textNode.nodeValue = value.replace(trimmed, translated);
+    });
+    originalAttributes.forEach((attrs, el) => Object.entries(attrs).forEach(([attr,value]) => {
+      el.setAttribute(attr, french ? (translations[value] || value) : value);
+    }));
+    originalMeta.forEach((value, el) => {
+      if (el.matches('meta[name="description"]')) el.setAttribute("content",french
+        ? "Sabri Saadi — Designer graphique. Découvrez son profil professionnel, son expérience et une sélection de ses réalisations."
+        : value);
+      else if (el.matches('meta[property="og:title"]')) el.setAttribute("content",french ? "Sabri Saadi | Designer graphique" : value);
+      else if (el.matches('meta[property="og:description"]')) el.setAttribute("content",french ? "Design graphique, communication visuelle, impression et publicité." : value);
+    });
+    document.querySelectorAll("[data-choice]").forEach(button => {
+      button.textContent = french ? (button.dataset.choice === "fr" ? "Français" : "Anglais") : (button.dataset.choice === "fr" ? "Français" : "English");
+    });
+    const gate = document.getElementById("language-gate");
+    if (gate) gate.style.display = "none";
+  }
+  document.querySelectorAll("[data-choice]").forEach(button => {
+    button.addEventListener("click", () => setLanguage(button.dataset.choice));
+  });
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();
 </script><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
